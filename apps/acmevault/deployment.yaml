@@ -25,23 +25,23 @@ spec:
         prometheus.io/scrape: "true"
     spec:
       securityContext:
-        runAsUser: 65535
-        runAsGroup: 65535
-        fsGroup: 65535
+        runAsUser: 12375
+        runAsGroup: 12375
+        fsGroup: 12375
         runAsNonRoot: true
         seccompProfile:
           type: "RuntimeDefault"
       containers:
         - name: acmevault
-          image: "ghcr.io/soerenschneider/acmevault:1.15.1"
+          image: "ghcr.io/soerenschneider/acmevault:1.15.2"
           imagePullPolicy: "IfNotPresent"
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             privileged: false
             runAsNonRoot: true
-            runAsUser: 65535
-            runAsGroup: 65535
+            runAsUser: 12375
+            runAsGroup: 12375
             capabilities:
               drop:
                 - "ALL"
