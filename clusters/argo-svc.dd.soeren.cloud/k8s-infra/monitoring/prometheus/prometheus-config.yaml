@@ -103,6 +103,13 @@ scrape_configs:
     dns_sd_configs:
       - names: [_metrics._tcp.bao.prd.dd.soeren.cloud]
 
+  - job_name: openbao-prod-sc-agent
+    scheme: https
+    metrics_path: /metrics/sc-agent
+    tls_config: *default_pki_config
+    dns_sd_configs:
+      - names: [_metrics._tcp.bao.prd.dd.soeren.cloud]
+
   - job_name: openbao-prod
     scheme: https
     metrics_path: /metrics/openbao

@@ -1,47 +1,27 @@
 ---
 acmeCustomDnsServers:
   - 8.8.8.8
+  - 1.1.1.1
   - 8.8.4.4
 acmeDnsProvider: route53
 domains:
-  - domain: auth.ez.soeren.cloud
-    sans: [auth.ha.soeren.cloud]
-  - domain: auth.dd.soeren.cloud
-    sans: [auth.ha.soeren.cloud]
-  - domain: auth-2.dd.soeren.cloud
-    sans: [auth.ha.soeren.cloud]
+  - domain: auth-1.prd.dd.soeren.cloud
+    sans: [auth.prd.soeren.cloud]
   - domain: nas.ez.soeren.cloud
     sans: [nas.soeren.cloud, nas.ha.soeren.cloud]
   - domain: nas.dd.soeren.cloud
     sans: [nas.soeren.cloud, nas.ha.soeren.cloud]
   - domain: nas.pt.soeren.cloud
     sans: [nas.soeren.cloud, nas.ha.soeren.cloud]
-  - domain: dbs.ez.soeren.cloud
-    sans: [dbs.ha.soeren.cloud]
-  - domain: dbs.dd.soeren.cloud
-    sans: [dbs.ha.soeren.cloud]
-  - domain: dbs-2.dd.soeren.cloud
-    sans: [dbs.ha.soeren.cloud]
-  - domain: dbs.pt.soeren.cloud
-    sans: [dbs.ha.soeren.cloud]
-  - domain: k8s.ez.soeren.cloud
-  - domain: k8s.dd.soeren.cloud
-  - domain: k8s.pt.soeren.cloud
-  - domain: k8s-dqs.dd.soeren.cloud
   - domain: router.ez.soeren.cloud
     sans: [nas-ha.ez.soeren.cloud]
   - domain: router.dd.soeren.cloud
     sans: [nas-ha.dd.soeren.cloud]
-  - domain: router.pt.soeren.cloud
-    sans: [nas-ha.pt.soeren.cloud]
-  - domain: vserver.ez.soeren.cloud
-  - domain: vserver.dd.soeren.cloud
-  - domain: vserver.pt.soeren.cloud
 email: acmevault@soerensoerensen.de
 metricsAddr: 0.0.0.0:9191
 intervalSeconds: 3660
 vault:
-  addr: https://vault.ha.soeren.cloud:443
+  addr: https://bao.pr.soeren.cloud:443
   authMethod: kubernetes
   pathPrefix: prod
   k8sRoleId: acmevault
