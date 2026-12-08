@@ -26,3 +26,5 @@ vault:
   pathPrefix: prod
   k8sRoleId: acmevault
   k8sMountPath: svc.dd.soeren.cloud
+  awsRole: acmevault_prod
+  awsMountPath: aws/prod-default
