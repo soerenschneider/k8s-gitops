@@ -21,7 +21,7 @@ email: acmevault@soerensoerensen.de
 metricsAddr: 0.0.0.0:9191
 intervalSeconds: 3660
 vault:
-  addr: https://bao.pr.soeren.cloud:443
+  addr: https://bao.prd.soeren.cloud:443
   authMethod: kubernetes
   pathPrefix: prod
   k8sRoleId: acmevault
