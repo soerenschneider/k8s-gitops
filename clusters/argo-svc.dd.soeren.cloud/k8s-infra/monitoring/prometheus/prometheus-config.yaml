@@ -23,13 +23,6 @@ scrape_configs:
       key_file: "/certs/tls.key"
     dns_sd_configs:
       - names: ["auth-tls.prom-target.dd.soeren.cloud"]
-  - job_name: "dbs"
-    scheme: "https"
-    tls_config:
-      cert_file: "/certs/tls.crt"
-      key_file: "/certs/tls.key"
-    dns_sd_configs:
-      - names: [dbs-tls.prom-target.dd.soeren.cloud]
   - job_name: k8s-prod
     dns_sd_configs:
       - names: [k8s-prd.prom-target.dd.soeren.cloud]
@@ -88,6 +81,27 @@ scrape_configs:
   - job_name: "switchbot"
     static_configs:
       - targets: [192.168.2.112:9865, 192.168.2.112:9100, 192.168.2.112:9192]
+
+  - job_name: nas-haproxy
+    scheme: https
+    metrics_path: /metrics/haproxy
+    tls_config: *default_pki_config
+    dns_sd_configs:
+      - names: [_metrics._tcp.nas.dd.soeren.cloud]
+
+  - job_name: nas-node
+    scheme: https
+    metrics_path: /metrics/node
+    tls_config: *default_pki_config
+    dns_sd_configs:
+      - names: [_metrics._tcp.nas.dd.soeren.cloud]
+
+  - job_name: nas-sc-agent
+    scheme: https
+    metrics_path: /metrics/sc-agent
+    tls_config: *default_pki_config
+    dns_sd_configs:
+      - names: [_metrics._tcp.nas.dd.soeren.cloud]
 
   - job_name: openbao-prod-haproxy
     scheme: https

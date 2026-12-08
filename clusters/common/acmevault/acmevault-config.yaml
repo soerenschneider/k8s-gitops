@@ -1,30 +1,30 @@
 ---
 acmeCustomDnsServers:
-  - 8.8.8.8
-  - 1.1.1.1
-  - 8.8.4.4
-acmeDnsProvider: route53
+  - "8.8.8.8"
+  - "1.1.1.1"
+  - "8.8.4.4"
+acmeDnsProvider: "route53"
 domains:
   - domain: auth-1.prd.dd.soeren.cloud
-    sans: [auth.prd.soeren.cloud]
+    sans: [auth.prd.dd.soeren.cloud]
   - domain: nas.ez.soeren.cloud
-    sans: [nas.soeren.cloud, nas.ha.soeren.cloud]
+    sans: [nas.ha.soeren.cloud]
   - domain: nas.dd.soeren.cloud
-    sans: [nas.soeren.cloud, nas.ha.soeren.cloud]
+    sans: [nas.ha.soeren.cloud]
   - domain: nas.pt.soeren.cloud
-    sans: [nas.soeren.cloud, nas.ha.soeren.cloud]
+    sans: [nas.ha.soeren.cloud]
   - domain: router.ez.soeren.cloud
     sans: [nas-ha.ez.soeren.cloud]
   - domain: router.dd.soeren.cloud
     sans: [nas-ha.dd.soeren.cloud]
-email: acmevault@soerensoerensen.de
-metricsAddr: 0.0.0.0:9191
+email: "acmevault@soerensoerensen.de"
+metricsAddr: "0.0.0.0:9191"
 intervalSeconds: 3660
 vault:
-  addr: https://bao.prd.dd.soeren.cloud:443
-  authMethod: kubernetes
-  pathPrefix: prod
-  k8sRoleId: acmevault
-  k8sMountPath: svc.dd.soeren.cloud
-  awsRole: acmevault_prod
-  awsMountPath: aws/prod-default
+  addr: "https://bao.prd.dd.soeren.cloud:443"
+  authMethod: "kubernetes"
+  pathPrefix: "prod"
+  k8sRoleId: "acmevault"
+  k8sMountPath: "svc.dd.soeren.cloud"
+  awsRole: "acmevault_prod"
+  awsMountPath: "aws/prod-default"
