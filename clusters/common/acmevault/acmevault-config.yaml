@@ -13,6 +13,7 @@ domains:
     sans: [nas.ha.soeren.cloud]
   - domain: nas.pt.soeren.cloud
     sans: [nas.ha.soeren.cloud]
+  - domain: hass.dd.soeren.cloud
   - domain: router.ez.soeren.cloud
     sans: [nas-ha.ez.soeren.cloud]
   - domain: router.dd.soeren.cloud
