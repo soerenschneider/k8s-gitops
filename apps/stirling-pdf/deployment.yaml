@@ -27,7 +27,7 @@ spec:
           type: "RuntimeDefault"
       initContainers:
         - name: "tesseract"
-          image: "frooodle/s-pdf:3.3.0"
+          image: "frooodle/s-pdf:3.6.1"
           command:
             - "sh"
             - "-c"
@@ -54,7 +54,7 @@ spec:
             - mountPath: "/usr/share/tessdata"
               name: "tessdata"
       containers:
-        - image: "frooodle/s-pdf:3.3.0"
+        - image: "frooodle/s-pdf:3.6.1"
           name: "stirling-pdf"
           securityContext:
             allowPrivilegeEscalation: false
